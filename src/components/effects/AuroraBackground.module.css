@@ -1,0 +1,109 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% -20%, #10142c 0%, transparent 60%),
+    linear-gradient(180deg, #05060c 0%, #07081a 50%, #05060c 100%);
+  pointer-events: none;
+}
+
+.gradient {
+  position: absolute;
+  inset: -20%;
+  background: var(--grad-aurora);
+  filter: blur(80px) saturate(160%);
+  opacity: 0.7;
+  animation: drift 22s linear infinite;
+}
+
+.blob {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.b1 {
+  top: -20%;
+  left: -10%;
+  background: radial-gradient(circle at 30% 30%, #7c5cff, transparent 60%);
+  animation: float1 28s ease-in-out infinite;
+}
+
+.b2 {
+  top: 30%;
+  right: -20%;
+  background: radial-gradient(circle at 60% 40%, #00e5ff, transparent 60%);
+  animation: float2 34s ease-in-out infinite;
+}
+
+.b3 {
+  bottom: -25%;
+  left: 20%;
+  background: radial-gradient(circle at 50% 50%, #ff5cad, transparent 60%);
+  animation: float3 40s ease-in-out infinite;
+}
+
+.b4 {
+  top: 60%;
+  left: -10%;
+  width: 45vmax;
+  height: 45vmax;
+  background: radial-gradient(circle at 50% 50%, #9dff8c, transparent 65%);
+  opacity: 0.32;
+  animation: float4 48s ease-in-out infinite;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(80% 60% at 50% 40%, #000 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(80% 60% at 50% 40%, #000 40%, transparent 85%);
+  opacity: 0.7;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    140% 100% at 50% 100%,
+    rgba(0, 0, 0, 0.6) 0%,
+    transparent 40%
+  );
+}
+
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(2%, -2%, 0) rotate(8deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, 8%, 0) scale(1.08); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-5%, 6%, 0) scale(0.95); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -6%, 0) scale(1.1); }
+}
+
+@keyframes float4 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(10%, -4%, 0) scale(0.9); }
+}
